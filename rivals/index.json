@@ -2,7 +2,7 @@
   {
     "slug": "nexus-of-power",
     "code": "NP",
-    "name": "Nexus of Power Rivals Deck",
+    "name": "Nexus of Power",
     "faction": "Universal",
     "plot": "While using this Rivals deck:\n\nFriendly fighters are covetous while they are within 1 hex of a treasure token.\n\nFriendly covetous fighters' Range 1 melee weapons (excluding Upgrades) have +1 Range while they hold a treasure token.\n\nAfter the numbered side of the feature tokens has been revealed in the Place Treasure Tokens sequence, your opponent can flip up to two treasure tokens. If both players have this Plot card, then starting with the player who last placed a treasure token, both players take it in turns to flip a token or pass. A player must pass if they have already flipped 2 treasure tokens. The sequence ends after both players pass in succession.",
     "cardCount": 32,
@@ -12,7 +12,7 @@
   {
     "slug": "hunting-grounds",
     "code": "HG",
-    "name": "Hunting Grounds Rivals Deck",
+    "name": "Hunting Grounds",
     "faction": "Universal",
     "plot": null,
     "cardCount": 32,
@@ -22,7 +22,7 @@
   {
     "slug": "deadly-synergy",
     "code": "DY",
-    "name": "Deadly Synergy Rivals Deck",
+    "name": "Deadly Synergy",
     "faction": "Universal",
     "plot": "While using this Rivals deck, adjacent friendly fighters are united.\n\nEnemy fighters adjacent to a united friendly fighter are Flanked.\n\nIf each other friendly fighter is slain, the remaining friendly fighter is united.",
     "cardCount": 32,
@@ -32,7 +32,7 @@
   {
     "slug": "raging-slayers",
     "code": "RG",
-    "name": "Raging Slayers Rivals Deck",
+    "name": "Raging Slayers",
     "faction": "Universal",
     "plot": "(Errata update) While using this Rivals deck, you can use the following abilities:\n\nRaging Charge: Immediately after picking a friendly fighter to Charge or picking a friendly fighter to Attack if they already had a Charge token at the start of the turn, you can give that fighter and/or another friendly fighter in the same territory each a Rage token Fighters with any Rage tokens are enraged.\n\nRaging Strike: After you make an Attack roll as part of a melee Attack for an enraged friendly fighter, you can immediately change one successful result to a Critical Attack ( {icon:crit} ) result.\n\nPoor Footing: You must use this immediately after an enraged friendly fighter was Attacked if that fighter was not driven back or grappled. Push the target 1 hex away from the attacker Your opponent chooses the direction of that push.\n\nRemove all Rage tokens from enraged friendly fighters at the end of the battle round.",
     "cardCount": 32,
@@ -42,7 +42,7 @@
   {
     "slug": "realmstone-raiders",
     "code": "RS",
-    "name": "Realmstone Raiders Rivals Deck",
+    "name": "Realmstone Raiders",
     "faction": "Universal",
     "plot": "(Errata update) While using this Rivals deck, immediately after the first successful friendly melee Attack in an Action step, you can either: raid once or a number of times equal to the Bounty characteristic of the target.\n\nRaid: Reveal the top card of your Power deck. That card is raided. If that card is an Emberstone card, you can put that card back on top or on the bottom of your Power deck.\n\nEmberstone cards have the following additional rules:\n\nEmberstone Ploy: You can play this Ploy immediately after it is raided.\n\nEmberstone Upgrade: You can equip this Upgrade immediately after it is raided if you have the required Glory points.\n\nIf a raided card is not an Emberstone card, put that card on the bottom of your Power deck.\n\nStore: In place of a Raid, you may instead reveal an Emberstone card from your hand, then put that card at the bottom of your Power deck. This card has not been raided.",
     "cardCount": 32,
@@ -52,7 +52,7 @@
   {
     "slug": "edge-of-the-knife",
     "code": "EK",
-    "name": "Edge of the Knife Rivals Deck",
+    "name": "Edge of the Knife",
     "faction": "Universal",
     "plot": "While using this Rivals deck, fighters with a Health characteristic of 2 or less and/or 2 or more damage tokens are tempered.",
     "cardCount": 32,
@@ -62,7 +62,7 @@
   {
     "slug": "reckless-fury",
     "code": "RF",
-    "name": "Reckless Fury Rivals Deck",
+    "name": "Reckless Fury",
     "faction": "Universal",
     "plot": null,
     "cardCount": 32,
@@ -72,7 +72,7 @@
   {
     "slug": "wrack-and-ruin",
     "code": "WR",
-    "name": "Wrack and Ruin Rivals Deck",
+    "name": "Wrack and Ruin",
     "faction": "Universal",
     "plot": null,
     "cardCount": 32,
@@ -82,7 +82,7 @@
   {
     "slug": "blazing-assault",
     "code": "BL",
-    "name": "Blazing Assault Rivals Deck",
+    "name": "Blazing Assault",
     "faction": "Universal",
     "plot": null,
     "cardCount": 32,
@@ -92,7 +92,7 @@
   {
     "slug": "emberstone-sentinels",
     "code": "ES",
-    "name": "Emberstone Sentinels Rivals Deck",
+    "name": "Emberstone Sentinels",
     "faction": "Universal",
     "plot": null,
     "cardCount": 32,
@@ -102,7 +102,7 @@
   {
     "slug": "pillage-and-plunder",
     "code": "PL",
-    "name": "Pillage and Plunder Rivals Deck",
+    "name": "Pillage and Plunder",
     "faction": "Universal",
     "plot": null,
     "cardCount": 32,
@@ -112,7 +112,7 @@
   {
     "slug": "countdown-to-cataclysm",
     "code": "CC",
-    "name": "Countdown to Cataclysm Rivals Deck",
+    "name": "Countdown to Cataclysm",
     "faction": "Universal",
     "plot": "(Errata update) While using this Rivals deck, during the Muster Warbands step of 'Setting Up', place a generic token on the 1st step on the countdown card included in this deck. This token is your Cataclysm tracker.\n\nYou must advance your Cataclysm tracker 1 step the first time a friendly fighter is slain in each combat phase, and you must advance your Cataclysm tracker 1 step after the last power step in each battle round for each feature token that has no enemy fighters on it.\n\nWhile your tracker is:\n\n- on the 1st to 5th step, your Cataclysm value is 1.\n\n- on the 6th to 9th step, your Cataclysm value is 2.\n\n- on the 10th to 13th step, your Cataclysm value is 3.\n\n- on the final step, your Cataclysm value is 4.",
     "cardCount": 32,

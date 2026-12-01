@@ -1,7 +1,7 @@
 {
   "slug": "realmstone-raiders",
   "code": "RS",
-  "name": "Realmstone Raiders Rivals Deck",
+  "name": "Realmstone Raiders",
   "faction": "Universal",
   "plot": "(Errata update) While using this Rivals deck, immediately after the first successful friendly melee Attack in an Action step, you can either: raid once or a number of times equal to the Bounty characteristic of the target.\n\nRaid: Reveal the top card of your Power deck. That card is raided. If that card is an Emberstone card, you can put that card back on top or on the bottom of your Power deck.\n\nEmberstone cards have the following additional rules:\n\nEmberstone Ploy: You can play this Ploy immediately after it is raided.\n\nEmberstone Upgrade: You can equip this Upgrade immediately after it is raided if you have the required Glory points.\n\nIf a raided card is not an Emberstone card, put that card on the bottom of your Power deck.\n\nStore: In place of a Raid, you may instead reveal an Emberstone card from your hand, then put that card at the bottom of your Power deck. This card has not been raided.",
   "cardCount": 32,

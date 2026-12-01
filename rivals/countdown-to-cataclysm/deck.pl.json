@@ -1,5 +1,5 @@
 {
-  "name": "Odliczanie do Katastrofy – Talia Rivals",
+  "name": "Odliczanie do Katastrofy",
   "plot": "(Errata) Używając tej talii Rivals, podczas kroku Zbieranie Drużyn w 'Przygotowaniu', umieść żeton ogólny na 1. kroku karty odliczania dołączonej do tej talii. Ten żeton to twój wskaźnik Katastrofy.\n\nMusisz przesunąć swój wskaźnik Katastrofy o 1 krok za pierwszym razem, gdy przyjazny wojownik zostaje pokonany w każdej fazie walki, oraz musisz przesunąć swój wskaźnik Katastrofy o 1 krok po ostatnim kroku mocy w każdej rundzie bitwy za każdy żeton terenu, na którym nie ma wrogich wojowników.\n\nGdy twój wskaźnik jest:\n\n- na kroku 1–5, twoja wartość Katastrofy wynosi 1.\n\n- na kroku 6–9, twoja wartość Katastrofy wynosi 2.\n\n- na kroku 10–13, twoja wartość Katastrofy wynosi 3.\n\n- na ostatnim kroku, twoja wartość Katastrofy wynosi 4.",
   "cards": [
     {

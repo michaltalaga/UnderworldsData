@@ -1,7 +1,7 @@
 {
   "slug": "deadly-synergy",
   "code": "DY",
-  "name": "Deadly Synergy Rivals Deck",
+  "name": "Deadly Synergy",
   "faction": "Universal",
   "plot": "While using this Rivals deck, adjacent friendly fighters are united.\n\nEnemy fighters adjacent to a united friendly fighter are Flanked.\n\nIf each other friendly fighter is slain, the remaining friendly fighter is united.",
   "cardCount": 32,
