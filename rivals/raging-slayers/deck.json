@@ -1,7 +1,7 @@
 {
   "slug": "raging-slayers",
   "code": "RG",
-  "name": "Raging Slayers Rivals Deck",
+  "name": "Raging Slayers",
   "faction": "Universal",
   "plot": "(Errata update) While using this Rivals deck, you can use the following abilities:\n\nRaging Charge: Immediately after picking a friendly fighter to Charge or picking a friendly fighter to Attack if they already had a Charge token at the start of the turn, you can give that fighter and/or another friendly fighter in the same territory each a Rage token Fighters with any Rage tokens are enraged.\n\nRaging Strike: After you make an Attack roll as part of a melee Attack for an enraged friendly fighter, you can immediately change one successful result to a Critical Attack ( {icon:crit} ) result.\n\nPoor Footing: You must use this immediately after an enraged friendly fighter was Attacked if that fighter was not driven back or grappled. Push the target 1 hex away from the attacker Your opponent chooses the direction of that push.\n\nRemove all Rage tokens from enraged friendly fighters at the end of the battle round.",
   "cardCount": 32,

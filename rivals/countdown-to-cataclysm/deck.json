@@ -1,7 +1,7 @@
 {
   "slug": "countdown-to-cataclysm",
   "code": "CC",
-  "name": "Countdown to Cataclysm Rivals Deck",
+  "name": "Countdown to Cataclysm",
   "faction": "Universal",
   "plot": "(Errata update) While using this Rivals deck, during the Muster Warbands step of 'Setting Up', place a generic token on the 1st step on the countdown card included in this deck. This token is your Cataclysm tracker.\n\nYou must advance your Cataclysm tracker 1 step the first time a friendly fighter is slain in each combat phase, and you must advance your Cataclysm tracker 1 step after the last power step in each battle round for each feature token that has no enemy fighters on it.\n\nWhile your tracker is:\n\n- on the 1st to 5th step, your Cataclysm value is 1.\n\n- on the 6th to 9th step, your Cataclysm value is 2.\n\n- on the 10th to 13th step, your Cataclysm value is 3.\n\n- on the final step, your Cataclysm value is 4.",
   "cardCount": 32,

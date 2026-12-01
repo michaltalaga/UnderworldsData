@@ -183,7 +183,7 @@ function parseRivalsIndex(html: string): RivalDeckIndexEntry[] {
 
     const faction = htmlToText(cells[0].html.replace(/<img\b[^>]*>/gi, ''));
     const nameMatch = cells[1].html.match(/<a\b[^>]*>([\s\S]*?)<\/a>/i);
-    const name = htmlToText(nameMatch?.[1] ?? cells[1].html);
+    const name = htmlToText(nameMatch?.[1] ?? cells[1].html).replace(/\s+rivals deck$/i, '');
     const href = cells[1].html.match(/<a\b[^>]*href=(['"])([^'"]+)\1/i)?.[2] ?? null;
     const sourceUrl = resolveUrl(href);
     if (!sourceUrl) {
@@ -197,7 +197,7 @@ function parseRivalsIndex(html: string): RivalDeckIndexEntry[] {
       .map((value) => value.trim())
       .filter((value) => value && value !== '0');
 
-    const slug = slugify(name.replace(/\s+rivals deck$/i, ''));
+    const slug = slugify(name);
     const code = cardIds[0]?.match(/^[A-Z]+/)?.[0] ?? slug.toUpperCase();
 
     return {

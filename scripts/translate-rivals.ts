@@ -57,6 +57,7 @@ Output schema:
 
 Translation rules:
 - Translate the deck name, plot text, card names, and card text
+- Translate only the deck's own name: do not add "Talia", "Rivals" or "Rywali" to it
 - Keep {icon:name} tokens exactly as-is - do NOT translate icon names
 - Preserve \n paragraph breaks
 - Keep common Warhammer Underworlds rules terminology in the form most natural to Polish players; if a keyword is commonly left in English, keep it in English
