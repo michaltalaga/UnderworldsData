@@ -31,6 +31,7 @@ const STEPS: Step[] = [
   { script: 'download:icons', why: 'download missing icons' },
   { script: 'icons', why: 'draw the icon SVGs again (missing faction runemarks)' },
   { script: 'download:fighters', why: 'download missing fighter cards' },
+  { script: 'download:rivals', why: 'download missing Rivals deck cards' },
   { script: 'extract', ai: true, args: ['1000'], why: 'extract missing warscrolls' },
   { script: 'extract:fighters', ai: true, why: 'extract missing fighter stats' },
   { script: 'translate', ai: true, args: ['1000'], why: 'translate missing warscrolls' },

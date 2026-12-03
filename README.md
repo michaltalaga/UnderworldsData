@@ -22,7 +22,7 @@ These scripts handle downloading, extracting, translating, and syncing game data
 
 ### `npm run sync`
 
-Brings all data up to date in one go. It always runs `download` and `rivals:sync` first, since only they can find new warbands or decks on underworldsdb.com. After that it runs each of `download:icons`, `icons`, `download:fighters`, `extract`, `extract:fighters`, `translate`, `rivals:translate` and `pairings` only when `status` reports a gap that script fills, re-checking before every step. It ends with the full status report and exits with an error if any step failed or a gap remains. `--provider api|cli` and `--jobs N` are passed on to the AI steps, and `--dry-run` shows the gaps and the steps that would run without running them. For example, `npm run sync -- --jobs 4` runs up to 4 AI requests at once in each AI step (default 1). The steps themselves still run one after another, since each builds on the one before. Each step prints its start time and how long it took, steps with nothing to do are listed as skipped, and the final status shows the total time.
+Brings all data up to date in one go. It always runs `download` and `rivals:sync` first, since only they can find new warbands or decks on underworldsdb.com. After that it runs each of `download:icons`, `icons`, `download:fighters`, `download:rivals`, `extract`, `extract:fighters`, `translate`, `rivals:translate` and `pairings` only when `status` reports a gap that script fills, re-checking before every step. It ends with the full status report and exits with an error if any step failed or a gap remains. `--provider api|cli` and `--jobs N` are passed on to the AI steps, and `--dry-run` shows the gaps and the steps that would run without running them. For example, `npm run sync -- --jobs 4` runs up to 4 AI requests at once in each AI step (default 1). The steps themselves still run one after another, since each builds on the one before. Each step prints its start time and how long it took, steps with nothing to do are listed as skipped, and the final status shows the total time.
 
 In PowerShell, `npm.ps1` drops the `--` in `npm run sync -- --dry-run`, so npm reads the flag as its own option. The scripts read `--dry-run`, `--provider` and `--jobs` back from npm's config in that case, so the same commands work in PowerShell, cmd and bash.
 
@@ -45,7 +45,7 @@ Shows completion status of the entire data pipeline, with the script that fills 
 
 - **Grand Alliance warscrolls:** images, extracted JSON, Polish translations, faction icons.
 - **Warbands:** icons, fighter card images, fighter stats (`fighters.json`) and playstyle (EN and PL) for every warband, vaulted ones included. Warscroll image, extracted warscroll and its Polish translation for OP-legal warbands only, since vaulted warbands use their Grand Alliance's warscrolls.
-- **Rival decks:** synced `deck.json`, icons, Polish translation, strategy tagline and summary (EN and PL).
+- **Rival decks:** synced `deck.json`, icons, card images, Polish translation, strategy tagline and summary (EN and PL).
 - **Pairings:** every warband (OP-legal and vaulted) rated against every universal deck, a note on every 3-star rating, and a Polish version of every note.
 
 Needs no AI provider.
@@ -61,6 +61,10 @@ Downloads icon PNGs from underworldsdb.com: warband icons into each `warbands/<s
 ### `npm run download:fighters`
 
 Downloads both sides of every fighter card (`<n>.png` and `<n>-inspired.png`) into `warbands/<slug>/fighters/` for every warband in the index, vaulted ones included (underworldsdb.com has 2024-layout fighter cards for all of them). Warbands whose cards are all present are skipped. Writes a `download-report.json` per warband and updates `warbands/fighters-download-summary.json`.
+
+### `npm run download:rivals`
+
+Downloads the picture of every rival deck card into `rivals/<slug>/cards/<card id>.png` (for example `rivals/nexus-of-power/cards/NP1.png`). The cards and their picture links come from each `deck.json`, so run `rivals:sync` first. Pictures that already exist as PNGs are skipped. Prints every card it could not download, and exits with an error if there are any. To download a card again, for example after the site changed its picture, delete the file first.
 
 ### `npm run icons`
 
@@ -188,12 +192,13 @@ warbands/           Warband data (60+ warbands)
 extraction/         Runs of extract:fighters --rebuild (report.md, results, votes, crops) and the PDFs and contact sheets of npm run icons; not committed
   pairings/         Runs of pairings --rebuild (report.html, results per warband)
 public/assets/      Game icon SVGs (npm run icons)
-rivals/             Rival deck data (13 decks)
+rivals/             Rival deck data (12 decks)
   index.json        Master rival deck metadata
   <deck>/
     deck.json       English deck data (incl. `strategyTagline` + `strategy`)
     deck.pl.json    Polish translation (incl. `strategyTagline` + `strategy`)
     icon.png        Rival deck icon
+    cards/          Card images (<card id>.png)
 warband-rivals-pairings.json     Warband × deck rating matrix (stars + per-pairing notes, EN)
 warband-rivals-pairings.pl.json  Polish per-pairing notes
 warband-rivals-pairings.md       Human-readable pairings reference

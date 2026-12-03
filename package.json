@@ -12,6 +12,7 @@
     "download": "tsx scripts/download.ts",
     "download:icons": "tsx scripts/download-icons.ts",
     "download:fighters": "tsx scripts/download-fighters.ts",
+    "download:rivals": "tsx scripts/download-rivals.ts",
     "icons": "tsx scripts/icons.ts",
     "status": "tsx scripts/status.ts",
     "rivals:sync": "tsx scripts/sync-rivals.ts",

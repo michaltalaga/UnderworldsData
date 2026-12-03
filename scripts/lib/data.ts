@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync, writeFileSync } from 'fs';
+import { closeSync, existsSync, openSync, readFileSync, readSync, statSync, writeFileSync } from 'fs';
 import { join } from 'path';
 
 export const ROOT = join(import.meta.dirname, '..', '..');
@@ -32,7 +32,7 @@ export interface RivalDeckMeta {
 }
 
 export interface RivalDeck extends RivalDeckMeta {
-  cards: { id: string; name: string; type: string; text: string | null }[];
+  cards: { id: string; name: string; type: string; text: string | null; previewImageUrl: string | null }[];
   strategyTagline?: string;
   strategy?: string;
 }
@@ -76,6 +76,21 @@ export function isFile(path: string): boolean {
   return existsSync(path) && statSync(path).isFile();
 }
 
+export const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+
+/** Whether the file exists and starts like a PNG. Reads only the first bytes, so it is cheap for many images. */
+export function isPng(path: string): boolean {
+  if (!isFile(path)) return false;
+  const start = Buffer.alloc(PNG_MAGIC.length);
+  const fd = openSync(path, 'r');
+  try {
+    readSync(fd, start);
+  } finally {
+    closeSync(fd);
+  }
+  return start.equals(PNG_MAGIC);
+}
+
 export function loadWarbands(): WarbandMeta[] {
   return readJson<WarbandMeta[]>(join(WARBANDS_DIR, 'index.json'));
 }
@@ -92,6 +107,13 @@ export function loadPairableDecks(): RivalDeckMeta[] {
 
 export const warbandFile = (slug: string, file: string) => join(WARBANDS_DIR, slug, file);
 export const deckFile = (slug: string, file: string) => join(RIVALS_DIR, slug, file);
+
+/** The picture of a Rivals deck card, named by card id (NP1, NP2...). */
+export function rivalCardFile(slug: string, cardId: string): string {
+  // Ids come from the website, so never let one point outside the deck's folder.
+  if (!/^[A-Za-z0-9-]+$/.test(cardId)) throw new Error(`Unexpected card id "${cardId}" in ${slug}`);
+  return deckFile(slug, `cards/${cardId}.png`);
+}
 
 /**
  * Where a warband's pairings playstyle lives: in its warscroll.json / warscroll.pl.json for

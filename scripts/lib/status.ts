@@ -8,11 +8,13 @@ import {
   deckFile,
   fighterCardFiles,
   isFile,
+  isPng,
   loadDeckIndex,
   loadPairableDecks,
   loadWarbands,
   readJsonIfExists,
   readPlaystyle,
+  rivalCardFile,
   warbandFile,
   type PairingsFile,
   type PairingsPlFile,
@@ -26,6 +28,7 @@ export type FixScript =
   | 'download:icons'
   | 'icons'
   | 'download:fighters'
+  | 'download:rivals'
   | 'rivals:sync'
   | 'extract'
   | 'extract:fighters'
@@ -112,6 +115,8 @@ export function collectStatus(): Section[] {
   const deckPl = new Map(
     decks.map((d) => [d.slug, readJsonIfExists<{ strategyTagline?: string; strategy?: string }>(deckFile(d.slug, 'deck.pl.json'))]),
   );
+  const deckCardCount = (slug: string) =>
+    deckEn.get(slug)?.cards.filter((card) => isPng(rivalCardFile(slug, card.id))).length ?? 0;
   const deckSection: Section = {
     title: 'Rival Decks',
     notes: [`Decks: ${decks.length}`],
@@ -121,6 +126,11 @@ export function collectStatus(): Section[] {
         'Icons',
         'download:icons',
         decks.filter((d) => d.iconUrl).map((d) => ({ name: d.name, done: isFile(deckFile(d.slug, 'icon.png')) })),
+      ),
+      check(
+        'Card images',
+        'download:rivals',
+        decks.map((d) => ({ name: `${d.name} (${deckCardCount(d.slug)}/${d.cardCount} cards)`, done: deckCardCount(d.slug) >= d.cardCount })),
       ),
       check('Translated (PL)', 'rivals:translate', decks.map((d) => ({ name: d.name, done: deckPl.get(d.slug) !== null }))),
       check(
