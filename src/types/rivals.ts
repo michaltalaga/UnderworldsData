@@ -1,3 +1,6 @@
+/** A Rivals deck's playstyle, as printed on its box; also the name of its icon, public/assets/<playstyle>.svg. */
+export type Playstyle = 'strike' | 'take-and-hold' | 'mastery' | 'flex';
+
 export interface RivalDeckMeta {
   slug: string;
   code: string;
@@ -10,6 +13,8 @@ export interface RivalDeckMeta {
   /** Pairings feature: short tagline + 2-3 sentence strategy summary (English source). */
   strategyTagline?: string;
   strategy?: string;
+  /** Hand-entered in deck.json (the scraper does not produce it, and a resync keeps it). */
+  playstyle?: Playstyle;
 }
 
 export interface RivalCard {

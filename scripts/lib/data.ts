@@ -35,6 +35,8 @@ export interface RivalDeck extends RivalDeckMeta {
   cards: { id: string; name: string; type: string; text: string | null; previewImageUrl: string | null }[];
   strategyTagline?: string;
   strategy?: string;
+  /** strike, take-and-hold, mastery or flex: hand-entered, kept by rivals:sync. */
+  playstyle?: 'strike' | 'take-and-hold' | 'mastery' | 'flex';
 }
 
 export interface Rating {

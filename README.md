@@ -142,7 +142,7 @@ Translates English warscroll JSON files to Polish using Claude through the first
 
 ### `npm run rivals:sync`
 
-Scrapes rival deck data from underworldsdb.com. Parses deck metadata (name, faction, plot, cards) from HTML and writes `rivals/index.json` plus individual `deck.json` files per rival deck. Fields in an existing `deck.json` that the scraper does not produce (`strategyTagline`, `strategy`) are kept. Supports filtering by deck slug/name via CLI argument.
+Scrapes rival deck data from underworldsdb.com. Parses deck metadata (name, faction, plot, cards) from HTML and writes `rivals/index.json` plus individual `deck.json` files per rival deck. Fields in an existing `deck.json` that the scraper does not produce (`strategyTagline`, `strategy`, `playstyle`) are kept. Supports filtering by deck slug/name via CLI argument.
 
 ### `npm run rivals:translate`
 
@@ -195,7 +195,7 @@ public/assets/      Game icon SVGs (npm run icons)
 rivals/             Rival deck data (12 decks)
   index.json        Master rival deck metadata
   <deck>/
-    deck.json       English deck data (incl. `strategyTagline` + `strategy`)
+    deck.json       English deck data (incl. `strategyTagline` + `strategy`, and `playstyle`: strike, take-and-hold, mastery or flex, as printed on the deck's box and named like its icon in public/assets/; entered by hand, underworldsdb.com does not list it)
     deck.pl.json    Polish translation (incl. `strategyTagline` + `strategy`)
     icon.png        Rival deck icon
     art.jpg / art.png  Largest deck artwork found, cut out by hand (no script makes it). art.jpg: the 6 decks sold on their own, from the warhammer.com box photo (~640-810 px). art.png: the 6 core-box decks (Embergard, Spitewood), the hexagonal emblem from Warhammer Community preview images (only ~120-140 px there), AI-upscaled 4x with Real-ESRGAN (realesrgan-x4plus) to ~480-560 px, transparent corners

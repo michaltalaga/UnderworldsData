@@ -260,7 +260,7 @@ function writeJson(relativePath: string, data: unknown) {
 
 /**
  * Fields in the existing deck.json that the scraper does not produce (such as the
- * hand-written strategyTagline and strategy), so a resync keeps them.
+ * hand-written strategyTagline, strategy and playstyle), so a resync keeps them.
  */
 function fieldsNotScraped(slug: string, scraped: object): Record<string, unknown> {
   const filePath = join(RIVALS_DIR, slug, 'deck.json');
