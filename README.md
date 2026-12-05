@@ -198,6 +198,7 @@ rivals/             Rival deck data (12 decks)
     deck.json       English deck data (incl. `strategyTagline` + `strategy`)
     deck.pl.json    Polish translation (incl. `strategyTagline` + `strategy`)
     icon.png        Rival deck icon
+    art.jpg         Deck artwork, only for the 6 decks sold on their own (cropped by hand from the warhammer.com box photo; no script makes it)
     cards/          Card images (<card id>.png)
 warband-rivals-pairings.json     Warband × deck rating matrix (stars + per-pairing notes, EN)
 warband-rivals-pairings.pl.json  Polish per-pairing notes
