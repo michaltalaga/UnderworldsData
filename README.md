@@ -198,7 +198,7 @@ rivals/             Rival deck data (12 decks)
     deck.json       English deck data (incl. `strategyTagline` + `strategy`)
     deck.pl.json    Polish translation (incl. `strategyTagline` + `strategy`)
     icon.png        Rival deck icon
-    art.jpg / art.png  Largest deck artwork found, cut out by hand (no script makes it). art.jpg: the 6 decks sold on their own, from the warhammer.com box photo (~640-810 px). art.png: the 6 core-box decks (Embergard, Spitewood), the hexagonal emblem from Warhammer Community preview images (~120-140 px, transparent corners)
+    art.jpg / art.png  Largest deck artwork found, cut out by hand (no script makes it). art.jpg: the 6 decks sold on their own, from the warhammer.com box photo (~640-810 px). art.png: the 6 core-box decks (Embergard, Spitewood), the hexagonal emblem from Warhammer Community preview images (only ~120-140 px there), AI-upscaled 4x with Real-ESRGAN (realesrgan-x4plus) to ~480-560 px, transparent corners
     cards/          Card images (<card id>.png)
 warband-rivals-pairings.json     Warband × deck rating matrix (stars + per-pairing notes, EN)
 warband-rivals-pairings.pl.json  Polish per-pairing notes
