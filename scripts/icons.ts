@@ -8,6 +8,8 @@
  *   - Vector icons are the official PDFs' own paths, copied as they are (VECTOR below).
  *   - The tokens and the card-type symbols exist only as small pictures in the core rules, so they
  *     are traced with Potrace from the picture, oriented as it is printed and enlarged first (TRACED).
+ *   - The Rivals deck playstyles (Strike, Take & Hold, Mastery, Flex) are in no PDF, so they are
+ *     traced from the official web picture that shows them largest (WEB).
  *   - Keyword runemarks no PDF draws are traced from the runemark circles of the fighter cards,
  *     averaged over every card that shows them (CARD), or from the icon npm run extract cut out of
  *     the warscroll, runemarks/keywords/<id>-icon.png (SCAN). runemarks.json's appIcon is brought up
@@ -24,7 +26,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { createRequire } from 'module';
-import { join, relative } from 'path';
+import { extname, join, relative } from 'path';
 import * as mupdf from 'mupdf';
 import sharp, { type OverlayOptions } from 'sharp';
 import { GA_DIR, ROOT, WARBANDS_DIR } from './lib/data';
@@ -120,6 +122,24 @@ const TRACED: { name: string; pdf: Pdf; page: number; at: [number, number]; size
   { name: 'upgrade', pdf: 'core', page: 13, at: [281, 647], size: [60, 69], ink: 'light' },
 ];
 
+/** Official web pictures, cached in extraction/icons like the PDFs. */
+const PICTURES = {
+  // Warhammer Community's Rivals deck types article (October 2024): the four playstyles, large and dark on light hexagons
+  decktypes: 'https://assets.warhammer-community.com/whuw_decktypes-oct14-feature.jpg',
+};
+type Picture = keyof typeof PICTURES;
+
+/**
+ * Glyphs printed in no PDF: the picture and the box (its pixels, left, top, right, bottom) that
+ * holds only the glyph on plain ground. The box is shrunk to WEB_PX before tracing.
+ */
+const WEB: { name: string; picture: Picture; box: Box; ink: Ink }[] = [
+  { name: 'strike', picture: 'decktypes', box: [612, 128, 848, 382], ink: 'dark' },
+  { name: 'take-and-hold', picture: 'decktypes', box: [315, 300, 530, 550], ink: 'dark' },
+  { name: 'mastery', picture: 'decktypes', box: [640, 470, 822, 751], ink: 'dark' },
+  { name: 'flex', picture: 'decktypes', box: [918, 315, 1152, 545], ink: 'dark' },
+];
+
 /**
  * Runemarks no PDF draws: traced from the fighter cards that fighters.json says show them (a
  * light glyph in a dark runemark circle, or in a weapon ability hexagon), averaged.
@@ -144,25 +164,31 @@ const SCAN: { name: string; warband: string }[] = [
 const SIZE = 100; // viewBox
 const GLYPH = 92; // the bounding box's longer side; the rest is padding
 const UPSCALE = 8; // pictures are enlarged this much before tracing
+// A WEB box's longer side is shrunk to this first: about the size of the PDF pictures, so Potrace follows the glyph's shape, not the grain of its print.
+const WEB_PX = 120;
 const CHECK_PX = 800; // the size the SVGs are rendered at to measure them
 const CACHE = join(ROOT, 'extraction', 'icons');
 const OUT = join(ROOT, 'public', 'assets');
 const keywordFile = (warband: string, name: string) => join(WARBANDS_DIR, warband, 'runemarks', 'icons', `${name}.svg`);
 
-// ---------- PDFs ----------
+// ---------- PDFs and pictures ----------
+
+/** The cached copy of url, downloaded first if the cache does not have it yet. */
+async function cached(url: string, file: string): Promise<Buffer> {
+  if (!existsSync(file)) {
+    console.log(`  downloading ${url}`);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+    writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+  }
+  return readFileSync(file);
+}
 
 const docs = new Map<Pdf, mupdf.Document>();
 async function openPdf(key: Pdf): Promise<mupdf.Document> {
-  const cached = docs.get(key);
-  if (cached) return cached;
-  const file = join(CACHE, `${key}.pdf`);
-  if (!existsSync(file)) {
-    console.log(`  downloading ${PDFS[key]}`);
-    const res = await fetch(PDFS[key]);
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${PDFS[key]}`);
-    writeFileSync(file, Buffer.from(await res.arrayBuffer()));
-  }
-  const doc = mupdf.Document.openDocument(readFileSync(file), 'application/pdf');
+  const open = docs.get(key);
+  if (open) return open;
+  const doc = mupdf.Document.openDocument(await cached(PDFS[key], join(CACHE, `${key}.pdf`)), 'application/pdf');
   docs.set(key, doc);
   return doc;
 }
@@ -555,6 +581,18 @@ async function buildTraced(icon: (typeof TRACED)[number]): Promise<Built> {
   return fromBitmap(icon.name, iconFile(icon.name), await glyphBitmap(picture, icon.ink), picture, `traced, ${icon.pdf} p${icon.page} ${icon.size.join('x')} picture`);
 }
 
+async function buildWeb(icon: (typeof WEB)[number]): Promise<Built> {
+  const url = PICTURES[icon.picture];
+  const [x0, y0, x1, y1] = icon.box;
+  const whole = await cached(url, join(CACHE, `${icon.picture}${extname(new URL(url).pathname)}`));
+  const picture = await sharp(whole)
+    .extract({ left: x0, top: y0, width: x1 - x0, height: y1 - y0 })
+    .resize(WEB_PX, WEB_PX, { fit: 'inside', kernel: 'lanczos3' })
+    .png()
+    .toBuffer();
+  return fromBitmap(icon.name, iconFile(icon.name), await glyphBitmap(picture, icon.ink), picture, `traced, ${icon.picture} picture ${x1 - x0}x${y1 - y0}`);
+}
+
 async function buildScan(icon: (typeof SCAN)[number]): Promise<Built> {
   const source = join(WARBANDS_DIR, icon.warband, 'runemarks', 'keywords', `${icon.name}-icon.png`);
   const picture = readFileSync(source);
@@ -920,6 +958,7 @@ async function main() {
   const built: Built[] = [];
   for (const icon of VECTOR) built.push(await buildVector(icon));
   for (const icon of TRACED) built.push(await buildTraced(icon));
+  for (const icon of WEB) built.push(await buildWeb(icon));
   for (const icon of CARD) built.push(await buildCard(icon));
   for (const icon of SCAN) built.push(await buildScan(icon));
   built.sort((a, b) => shown(a.file).localeCompare(shown(b.file)));
